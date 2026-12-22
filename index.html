@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nisa'nın Portfolyosu</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #253653;
+            background-color: #fffaff;
+        }
+
+        /* ÜST MENÜ */
+        header {
+            background-color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f3dce8;
+        }
+
+        header h3 {
+            font-size: 16px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #253653;
+            margin-left: 18px;
+            font-size: 13px;
+        }
+
+        nav a:hover {
+            color: #bd427b;
+        }
+
+        /* ANA SAYFA */
+        .anasayfa {
+            background-color: #fff0f6;
+            padding: 65px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .anasayfa-yazi {
+            max-width: 480px;
+        }
+
+        .etiket {
+            background-color: #dceaff;
+            color: #315c9a;
+            padding: 7px 12px;
+            font-size: 11px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .anasayfa h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .pembe {
+            color: #aa3973;
+        }
+
+        .anasayfa p {
+            line-height: 1.7;
+            color: #61718b;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .buton {
+            background-color: #31568f;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        /* SAĞDAKİ TASARIM */
+        .tasarim {
+            background-color: #dcecff;
+            border: 1px solid #c6d9f3;
+            border-radius: 18px;
+            width: 45%;
+            min-height: 300px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .tasarim h4 {
+            font-size: 12px;
+            margin-bottom: 35px;
+            color: #31568f;
+        }
+
+        .yildiz {
+            color: #bd427b;
+            font-size: 75px;
+            margin: 20px 0;
+        }
+
+        .tasarim p {
+            font-size: 12px;
+            color: #31568f;
+        }
+
+        /* ÇALIŞMALARIM */
+        .calismalar {
+            background-color: #eff6ff;
+            padding: 55px 6%;
+        }
+
+        .bolum-no {
+            color: #b43c78;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        .bolum-baslik {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .aciklama {
+            color: #63738c;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .kartlar {
+            display: flex;
+            gap: 20px;
+        }
+
+        .kart {
+            background-color: white;
+            width: 50%;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #e1e8f1;
+        }
+
+        .kart-ust {
+            padding: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pembe-arka {
+            background-color: #f9dce9;
+        }
+
+        .mavi-arka {
+            background-color: #dcecff;
+        }
+
+        .kart-ust span {
+            font-size: 28px;
+            font-weight: bold;
+            color: #a93673;
+        }
+
+        .kart-icerik {
+            padding: 20px;
+        }
+
+        .kart-icerik h5 {
+            color: #bd427b;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .kart-icerik h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .kart-icerik p {
+            color: #63738c;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* HAYALLERİM */
+        .hayallerim {
+            background-color: #fff0f6;
+            padding: 55px 6%;
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hayal-yazi {
+            width: 45%;
+        }
+
+        .hayal-yazi h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .hayal-yazi p {
+            color: #63738c;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .hedefler {
+            width: 50%;
+        }
+
+        .hedef {
+            padding: 15px 0;
+            border-bottom: 1px solid #efd1df;
+            display: flex;
+            gap: 15px;
+        }
+
+        .hedef span {
+            background-color: #f9dce9;
+            color: #a93673;
+            padding: 7px;
+            height: 27px;
+            font-size: 11px;
+        }
+
+        .hedef h4 {
+            margin-bottom: 6px;
+        }
+
+        .hedef p {
+            color: #63738c;
+            font-size: 12px;
+        }
+
+        /* EĞİTİM */
+        .egitim {
+            background-color: #fffaff;
+            padding: 55px 6%;
+        }
+
+        .egitim-kartlari {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .egitim-kart {
+            width: 33.3%;
+            padding: 22px;
+            border-radius: 13px;
+            background-color: #edf5ff;
+            border: 1px solid #dce8f7;
+        }
+
+        .egitim-kart:nth-child(2) {
+            background-color: #fff0f6;
+            border-color: #f5dce8;
+        }
+
+        .egitim-kart h5 {
+            color: #bd427b;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+
+        .egitim-kart h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .egitim-kart p {
+            color: #63738c;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* ALT BİLGİ */
+        footer {
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            background-color: white;
+            border-top: 1px solid #f0e4eb;
+            font-size: 12px;
+        }
+
+        /* TELEFON UYUMLULUĞU */
+        @media (max-width: 700px) {
+
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+
+            .anasayfa,
+            .hayallerim {
+                flex-direction: column;
+            }
+
+            .anasayfa h1 {
+                font-size: 38px;
+            }
+
+            .tasarim {
+                width: 100%;
+            }
+
+            .kartlar,
+            .egitim-kartlari {
+                flex-direction: column;
+            }
+
+            .kart,
+            .egitim-kart,
+            .hayal-yazi,
+            .hedefler {
+                width: 100%;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ÜST MENÜ -->
+    <header>
+        <h3>🟦 Nisa'nın portfolyosu</h3>
+
+        <nav>
+            <a href="#anasayfa">Hakkımda</a>
+            <a href="#calismalar">Çalışmalarım</a>
+            <a href="#hayallerim">Hayallerim</a>
+            <a href="#egitim">Eğitim ve beceriler</a>
+        </nav>
+    </header>
+
+    <!-- ANA SAYFA -->
+    <section class="anasayfa" id="anasayfa">
+
+        <div class="anasayfa-yazi">
+
+            <span class="etiket">11. SINIF / 11-B</span>
+
+            <h1>
+                Merhaba, ben
+                <span class="pembe">Nisa.</span>
+            </h1>
+
+            <p>
+                Teknolojiye, tasarıma ve yazılıma ilgi duyuyorum.
+                Bir fikri önce ekranda tasarlamak, sonra HTML ve CSS
+                ile çalışır bir web sayfasına dönüştürmek beni heyecanlandırıyor.
+            </p>
+
+            <a href="#calismalar" class="buton">
+                Çalışmalarımı keşfet →
+            </a>
+
+        </div>
+
+        <div class="tasarim">
+            <h4>NİSA'NIN DİJİTAL DEFTERİ</h4>
+
+            <div class="yildiz">✳</div>
+
+            <p>TEKNOLOJİ / TASARIM / YAZILIM</p>
+        </div>
+
+    </section>
+
+    <!-- ÇALIŞMALARIM -->
+    <section class="calismalar" id="calismalar">
+
+        <p class="bolum-no">01 / PROJELERİM</p>
+
+        <h2 class="bolum-baslik">Çalışmalarımı keşfet</h2>
+
+        <p class="aciklama">
+            Web tasarımında ilgilendiğim iki proje alanı.
+        </p>
+
+        <div class="kartlar">
+
+            <div class="kart">
+
+                <div class="kart-ust pembe-arka">
+                    <span>▣</span>
+                    <span>01</span>
+                </div>
+
+                <div class="kart-icerik">
+                    <h5>ARAYÜZ TASARIMI</h5>
+
+                    <h3>Hesap ekranı tasarımı</h3>
+
+                    <p>
+                        Profil bilgilerinin ve hesap ayarlarının
+                        kolayca ulaşılabilen sade bir web arayüzü tasarlamak.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="kart">
+
+                <div class="kart-ust mavi-arka">
+                    <span>〈/〉</span>
+                    <span style="color:#31568f;">02</span>
+                </div>
+
+                <div class="kart-icerik">
+                    <h5>HTML VE CSS</h5>
+
+                    <h3>Web sayfası tasarımı</h3>
+
+                    <p>
+                        Bir web sayfasının görünümünü, renklerini ve yazı
+                        tiplerini belirleyerek HTML ve CSS ile tasarlamak.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- HAYALLERİM -->
+    <section class="hayallerim" id="hayallerim">
+
+        <div class="hayal-yazi">
+
+            <p class="bolum-no">02 / GELECEĞE BAKIŞ</p>
+
+            <h2>Hayallerim</h2>
+
+            <p>
+                Bir gün, insanları etkileyen web siteleri tasarlamak
+                ve geliştirmek istiyorum. Bunun için HTML ve CSS
+                becerilerimi küçük projelerle ilerletmeyi hedefliyorum.
+            </p>
+
+        </div>
+
+        <div class="hedefler">
+
+            <div class="hedef">
+                <span>01</span>
+
+                <div>
+                    <h4>Web geliştirme bilgimi artırmak</h4>
+                    <p>
+                        HTML ve CSS ile farklı ekranlara uygun
+                        sayfalar hazırlamak.
+                    </p>
+                </div>
+            </div>
+
+            <div class="hedef">
+                <span>02</span>
+
+                <div>
+                    <h4>Tasarım becerilerimi geliştirmek</h4>
+                    <p>
+                        Daha sade, anlaşılır ve estetik
+                        tasarımlar hazırlamak.
+                    </p>
+                </div>
+            </div>
+
+            <div class="hedef">
+                <span>03</span>
+
+                <div>
+                    <h4>Bir projemi yayımlamak</h4>
+                    <p>
+                        Kendi çalışmalarımı paylaşmak ve
+                        geliştirmek.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EĞİTİM VE BECERİLER -->
+    <section class="egitim" id="egitim">
+
+        <p class="bolum-no">03 / OKUL VE BECERİLER</p>
+
+        <h2 class="bolum-baslik">Eğitim ve beceriler</h2>
+
+        <div class="egitim-kartlari">
+
+            <div class="egitim-kart">
+                <h5>EĞİTİM</h5>
+
+                <h3>11. Sınıf Öğrencisi</h3>
+
+                <p>
+                    Anadolu Lisesi<br>
+                    11. sınıf / 11-B
+                </p>
+            </div>
+
+            <div class="egitim-kart">
+                <h5>YETENEKLERİM</h5>
+
+                <h3>Bilgisayar ve tasarım</h3>
+
+                <p>
+                    Bilgisayar kullanımı<br>
+                    HTML<br>
+                    CSS<br>
+                    Tasarım
+                </p>
+            </div>
+
+            <div class="egitim-kart">
+                <h5>BAŞARI HEDEFİM</h5>
+
+                <h3>Bir proje portfolyosu hazırlamak</h3>
+
+                <p>
+                    Okulda öğrendiklerimi kendi projelerime
+                    uygulamak ve gelişimimi göstermek.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ALT BİLGİ -->
+    <footer>
+        <strong>Nisa'nın portfolyosu</strong>
+
+        <span>Teknoloji · Tasarım · Yazılım</span>
+    </footer>
+
+</body>
+</html>
